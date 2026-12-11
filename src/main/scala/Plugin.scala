@@ -1,7 +1,7 @@
 import gitbucket.core.controller.Context
 import gitbucket.core.model._
 import gitbucket.core.service.AccountService
-import gitbucket.gist.service.GistService
+import gitbucket.gist.service.{GistAccountHook, GistService}
 import gitbucket.core.service.SystemSettingsService.SystemSettings
 import gitbucket.gist.controller.GistController
 import gitbucket.core.plugin._
@@ -49,7 +49,10 @@ class Plugin extends gitbucket.core.plugin.Plugin {
     new Version("4.23.0"),
     new Version("4.24.0"),
     new Version("4.25.0"),
-    new Version("4.26.0")
+    new Version("4.26.0"),
+    new Version("4.27.0",
+      new LiquibaseMigration("update/gitbucket-gist_4.27.xml")
+    )
   )
 
   override def initialize(registry: PluginRegistry, context: ServletContext, settings: SystemSettings): Unit = {
@@ -66,6 +69,8 @@ class Plugin extends gitbucket.core.plugin.Plugin {
   override val repositoryRoutings: Seq[GitRepositoryRouting] = Seq(
     GitRepositoryRouting("gist/(.+?)/(.+?)\\.git", "gist/$1/$2", new GistRepositoryFilter())
   )
+
+  override val accountHooks: Seq[AccountHook] = Seq(new GistAccountHook())
 
   override val controllers: Seq[(String, GistController)] = Seq(
     "/*" -> new GistController()
