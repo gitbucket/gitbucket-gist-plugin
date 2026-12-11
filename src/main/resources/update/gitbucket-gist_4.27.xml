@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<changeSet>
+  <!-- Let GIST and GIST_COMMENT follow an account rename (GitBucket 4.49.0) -->
+  <dropForeignKeyConstraint constraintName="IDX_GIST_COMMENT_FK0" baseTableName="GIST_COMMENT"/>
+  <dropForeignKeyConstraint constraintName="IDX_GIST_COMMENT_FK1" baseTableName="GIST_COMMENT"/>
+  <dropForeignKeyConstraint constraintName="IDX_GIST_FK0" baseTableName="GIST"/>
+
+  <addForeignKeyConstraint constraintName="IDX_GIST_FK0" baseTableName="GIST" baseColumnNames="USER_NAME" referencedTableName="ACCOUNT" referencedColumnNames="USER_NAME" onUpdate="CASCADE"/>
+  <addForeignKeyConstraint constraintName="IDX_GIST_COMMENT_FK0" baseTableName="GIST_COMMENT" baseColumnNames="USER_NAME, REPOSITORY_NAME" referencedTableName="GIST" referencedColumnNames="USER_NAME, REPOSITORY_NAME" onUpdate="CASCADE"/>
+  <addForeignKeyConstraint constraintName="IDX_GIST_COMMENT_FK1" baseTableName="GIST_COMMENT" baseColumnNames="COMMENTED_USER_NAME" referencedTableName="ACCOUNT" referencedColumnNames="USER_NAME" onUpdate="CASCADE"/>
+</changeSet>
